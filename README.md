@@ -1,6 +1,6 @@
 # AwesomeTouchDataset
 
-一份视觉–触觉数据集索引。首页总览收录 18 套通过筛选的数据和 10 套扩展参考，列出发布规模、相机位置、文件格式、直接提供的字段和可计算的数据。点击名称可查看采集设备、视频与下载入口。
+一份视觉–触觉数据集索引。首页总览收录 18 套通过筛选的数据和 11 套扩展参考，列出发布规模、相机位置、文件格式、直接提供的字段和可计算的数据。点击名称可查看采集设备、视频与下载入口。
 
 - [浏览 GitHub Pages](https://iairplane.github.io/AwesomeTouchDataset/)
 - [数据集总览](https://iairplane.github.io/AwesomeTouchDataset/#overview)
@@ -11,6 +11,7 @@
 - [交互引用图谱](https://iairplane.github.io/AwesomeTouchDataset/research/viz.html)
 - [论文引用与数据用途](https://iairplane.github.io/AwesomeTouchDataset/#citations)
 - [TachinTech 混合采集专题](https://iairplane.github.io/AwesomeTouchDataset/#tachintech)
+- [PaXini 数据总览](paxini/index.html) · [交互与字段详解](paxini/details.html)
 - [下载筛选 CSV](data/datasets.csv)
 - [媒体来源与署名](MEDIA.md)
 

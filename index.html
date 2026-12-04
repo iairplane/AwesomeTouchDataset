@@ -44,7 +44,7 @@
      第一人称触觉数据集
     </h1>
     <p class="intro-text">
-     对比人手手套、手持夹爪和机器人触觉数据。这里收录 18 套通过筛选的数据集，以及 10 套扩展参考数据。
+     对比人手手套、手持夹爪和机器人触觉数据。这里收录 18 套通过筛选的数据集，以及 11 套扩展参考数据。
     </p>
     <nav class="resource-links" aria-label="调研与阅读入口">
      <a href="papers_zh/index.html">37 篇中文论文读本</a>
@@ -87,7 +87,7 @@
       <input autocomplete="off" id="search" placeholder="例如 EgoForce、Wuji、视触觉" type="search"/>
      </div>
     </div>
-    <p aria-live="polite" class="result-count" id="catalog-count">28 套数据 · 18 套通过筛选 · 10 套扩展参考</p>
+    <p aria-live="polite" class="result-count" id="catalog-count">29 套数据 · 18 套通过筛选 · 11 套扩展参考</p>
     <div class="overview-scroll" role="region" aria-label="可滚动的数据集总览表" tabindex="0">
      <table class="overview-table" id="overview-table" aria-labelledby="overview-title">
       <thead><tr>
@@ -226,6 +226,11 @@
         <th scope="row"><a href="#ace_data0">ACE-Data-0 桌面触觉版</a><span class="overview-label">人手手套</span><span class="overview-format">MP4 · Parquet</span></th>
         <td class="overview-size">20.73 小时 · 541 段<span class="overview-access">需申请</span></td><td>头戴四鱼眼＋外部固定相机</td>
         <td>每手 460 个原始槽位、各路时间戳、IMU、标定、文字</td><td>看触觉变化与视频对齐。有效触点数、单位和本子集手姿待核。</td>
+       </tr>
+       <tr data-target="paxini" data-mode="glove" data-scope="reference" data-access="gated">
+        <th scope="row"><a href="#paxini">PaXini PXCapPRO</a><span class="overview-label">人手手套 · 参考</span><span class="overview-format">HDF5 · ego-2.0</span></th>
+        <td class="overview-size">共享批次 113 段 · 时长未核实<span class="overview-access">需授权</span></td><td>头部四路 RGB＋双红外＋双腕 RGB</td>
+        <td>每手 17 个关节角、掌根位姿、6 区三轴合力及 576 点三轴力，另有头姿、EMG 与 IMU</td><td>可恢复手套骨架、双手轨迹与力分布。<a href="paxini/index.html">数据总览</a> · <a href="paxini/details.html">交互与字段详解</a></td>
        </tr>
       </tbody>
       <tbody class="access-group">
@@ -2990,6 +2995,22 @@
            </details>
          </div>
        </div>
+     </article>
+     <article class="dataset" data-mode="glove" data-scope="reference" id="paxini" tabindex="-1">
+      <header class="dataset-header">
+       <div><h3>PaXini PXCapPRO</h3><span class="type">人手戴手套</span></div>
+       <ul class="dataset-links">
+        <li><a href="paxini/index.html">数据总览</a></li>
+        <li><a href="paxini/details.html">交互与字段详解</a></li>
+        <li><a href="https://omnisharingdbviewer.paxini.com/">官方查看器</a></li>
+       </ul>
+      </header>
+      <p class="meta"><span class="amount">共享批次 113 段</span><span>授权访问</span><span>两段原始 HDF5 已核对</span></p>
+      <dl class="fields">
+       <div><dt>记录内容</dt><dd>头部和双腕共 8 路相机。每手 17 个关节角和视觉估计掌根位姿，另有头部位姿、双腕肌电与惯性数据。</dd></div>
+       <div><dt>触觉</dt><dd>每手五指尖和掌面共 6 区，记录区域 XYZ 合力和 576 个有效采样点的 XYZ 力分量。</dd></div>
+       <div><dt>已核对样本</dt><dd>分类叠放餐垫纸（约 93.6 秒）和擦拭挤酱瓶并归位（约 115 秒）。字段统计来自两段样本，113 段是所见共享批次的条目数。</dd></div>
+      </dl>
      </article>
      <article class="dataset" data-mode="glove" data-scope="reference" id="egotouch" tabindex="-1">
        <header class="dataset-header">

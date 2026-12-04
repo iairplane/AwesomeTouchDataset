@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>PaXini 交互与字段详解 · AwesomeTouchDataset</title>
+ <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+ <header class="topbar">
+  <div class="wrap header-inner">
+   <a class="brand" href="../index.html#paxini"><span class="brand-symbol" aria-hidden="true"></span>AwesomeTouchDataset</a>
+   <nav aria-label="PaXini 页面导航">
+    <a href="../index.html#paxini">数据集条目</a>
+    <a href="index.html">数据总览</a>
+   </nav>
+  </div>
+ </header>
+ <main class="wrap">
+  <section class="intro">
+   <h1>PaXini 交互与字段详解</h1>
+   <p class="intro-text">以头部主相机为时间参考，说明如何把相机、有姿态的双手以及触觉放回同一条时间轴。</p>
+   <nav class="resource-links" aria-label="交互回放入口">
+    <a href="https://omnisharingdbviewer.paxini.com/">用官方查看器打开已授权的本地 HDF5</a>
+    <a href="#coordinates">坐标与重建</a>
+    <a href="#channels">数据字段</a>
+   </nav>
+  </section>
+
+  <section class="overview" id="coordinates" aria-labelledby="coordinates-title">
+   <div class="section-heading"><h2 id="coordinates-title">坐标与重建</h2></div>
+   <dl class="fields">
+    <div><dt>头部</dt><dd>OpenMAVIS 输出头部主相机轨迹。参考坐标系固定在第一帧有效主相机位姿，X 向右、Y 向下、Z 向前。位置单位为米，四元数顺序为 <code>wxyz</code>。参考系未做重力对齐。</dd></div>
+    <div><dt>掌根</dt><dd>左右掌根位姿表达在当帧头部主相机坐标系。用 <code>T首帧←相机 · T相机←掌根</code> 得到首帧参考系下的掌根轨迹。合成需要头部和相应掌根同帧有效。</dd></div>
+    <div><dt>手指</dt><dd>将每手 17 个角度按官方 PXCapPRO EVT2.1 URDF 的关节顺序和轴向映射执行前向运动学。再用掌根位姿转换骨架，就能在 3D 中查看两手或用 Double Sphere 内参投影到头部左中相机。</dd></div>
+    <div><dt>触觉</dt><dd>按官方采样点几何把 XYZ 读数映射到五指尖和掌面。对某区域的采样点坐标用正 Z 读数加权，可得到该区域的力分布中心。数值表达在原始传感器坐标，物体表面的接触点需要结合物体几何。</dd></div>
+    <div><dt>同步</dt><dd>相机和状态时间戳以主机 epoch 微秒记录。关节与触觉保留对齐时间和源时间。跨设备时钟映射在文件中标为估计值。两条样本的头部有效覆盖分别是 3,448/3,451 和 2,805/2,808 帧，双掌根在原始相机系各自完整。</dd></div>
+   </dl>
+  </section>
+
+  <section class="overview" id="channels" aria-labelledby="channels-title">
+   <div class="section-heading"><h2 id="channels-title">已核对的 HDF5 字段</h2></div>
+   <div class="overview-scroll">
+    <table class="overview-table">
+     <thead><tr><th>通道</th><th colspan="2">主要 HDF5 路径</th><th>记录值</th><th>可视化</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">参考时间</th><td colspan="2"><code>/dataset/observation/aligned_timestamp</code></td><td>微秒，约 30 Hz。</td><td>用同一时间游标对照多模态。</td></tr>
+      <tr><th scope="row">8 路相机</th><td colspan="2"><code>/dataset/observation/image</code></td><td>6 RGB、2 IR。头部相机含内参和相对头部 IMU 的外参，腕相机含内参。</td><td>头部主视角与双腕、头部六路。主相机可叠加手套骨架。</td></tr>
+      <tr><th scope="row">头与掌根</th><td colspan="2"><code>/dataset/observation/state/head/pose</code>、<code>state/{left,right}_hand/handpose</code></td><td>XYZ 平移、<code>wxyz</code> 四元数、有效掩码。</td><td>当前相机系或首帧参考系下的 3D 位姿和轨迹。</td></tr>
+      <tr><th scope="row">关节角</th><td colspan="2"><code>/dataset/observation/state/{left,right}_hand/joints</code></td><td>每手 17 路，弧度。拇指 5 路，其余每指 3 路。</td><td>分指查看双手曲线、当前值和手套骨架。</td></tr>
+      <tr><th scope="row">三轴力</th><td colspan="2"><code>/dataset/observation/state/{left,right}_hand/tactile</code></td><td>6 个区域与 576 个采样点。X/Y 有符号，Z 无符号，量化步长 0.1 N。</td><td>区域 XYZ 曲线、指腹点阵、选区的 Z 加权中心。</td></tr>
+      <tr><th scope="row">EMG / IMU</th><td colspan="2"><code>/dataset/accessories/{emg,imu}</code></td><td>双腕各 18 路肌电，标称 2 kHz。头部和双腕带有惯性数据。</td><td>肌电 100 ms RMS 热图，以及各设备坐标中的加速度和角速度曲线。</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </section>
+
+  <section class="overview" aria-labelledby="limits-title">
+   <div class="section-heading"><h2 id="limits-title">后续重建需要的数据</h2></div>
+   <p>恢复瓶子位姿需要从相机画面重建物体几何和 6DoF 轨迹。判断真实的瓶面滑移需要手和物体的相对运动。手套骨架描述的是手套模型，人手皮肤和软指腹形变需要额外测量。</p>
+   <nav class="resource-links" aria-label="模型来源">
+    <a href="https://omnisharingdbviewer.paxini.com/">PaXini 官方查看器与模型</a>
+    <a href="https://arxiv.org/abs/1807.08957">Double Sphere 相机模型</a>
+    <a href="index.html">返回数据总览</a>
+   </nav>
+  </section>
+ </main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>PaXini 数据总览 · AwesomeTouchDataset</title>
+ <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+ <header class="topbar">
+  <div class="wrap header-inner">
+   <a class="brand" href="../index.html#paxini"><span class="brand-symbol" aria-hidden="true"></span>AwesomeTouchDataset</a>
+   <nav aria-label="PaXini 页面导航">
+    <a href="../index.html#paxini">数据集条目</a>
+    <a href="details.html">交互与字段详解</a>
+   </nav>
+  </div>
+ </header>
+ <main class="wrap">
+  <section class="intro">
+   <h1>PaXini PXCapPRO 数据总览</h1>
+   <p class="intro-text">一个包含 113 条 HDF5 记录的授权采集批次。以下数据结构和覆盖率来自两条实际样本。</p>
+   <nav class="resource-links" aria-label="相关入口">
+    <a href="details.html">交互与字段详解</a>
+    <a href="https://omnisharingdbviewer.paxini.com/">PaXini 官方查看器</a>
+   </nav>
+  </section>
+
+  <section class="overview" aria-labelledby="samples">
+   <div class="section-heading"><h2 id="samples">抽查样本</h2></div>
+   <div class="overview-scroll">
+    <table class="overview-table">
+     <thead><tr><th>样本</th><th>任务</th><th>时长</th><th>对齐帧</th><th>观察时间</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Episode 124</th><td>擦拭挤酱瓶并归位</td><td>约 115 秒</td><td>3,451</td><td>约 36.2 秒，右手握黄瓶，左手用百洁布擦拭。</td></tr>
+      <tr><th scope="row">Episode 30</th><td>分类叠放餐垫纸</td><td>约 93.6 秒</td><td>2,808</td><td>约 38.5 秒，双手拿起餐垫纸，可对照左手指尖的触觉变化。</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </section>
+
+  <section class="overview" aria-labelledby="fields">
+   <div class="section-heading"><h2 id="fields">两条样本都包含</h2></div>
+   <dl class="fields">
+    <div><dt>相机</dt><dd>头部 4 路 RGB、2 路红外，以及左右腕各 1 路 RGB。</dd></div>
+    <div><dt>动作与位姿</dt><dd>每手 17 个编码器关节角，每帧左右掌根位姿和头部位姿，参考时间线约 30 Hz。</dd></div>
+    <div><dt>触觉</dt><dd>每手五指尖加掌面，共 6 个区域的 XYZ 合力，以及 576 个有效采样点的 XYZ 力分量。</dd></div>
+    <div><dt>附加传感器</dt><dd>左右腕各 18 路差分肌电，头部与双腕带的惯性数据。</dd></div>
+    <div><dt>可重建结果</dt><dd>头部及双掌根轨迹、手套手指骨架和力分布在手套模型上的位置。物体 6DoF 轨迹需要从视频单独重建。</dd></div>
+   </dl>
+  </section>
+
+  <section class="overview" aria-labelledby="play">
+   <div class="section-heading"><h2 id="play">查看样本</h2></div>
+   <p>已获得样本访问权时，可在 PaXini 官方查看器中选择本地 <code>_glove.hdf5</code>，查看相机、手部和触觉。共享批次由数据发布方授权访问。</p>
+   <nav class="resource-links" aria-label="查看与了解样本">
+    <a href="https://omnisharingdbviewer.paxini.com/">打开官方查看器</a>
+    <a href="details.html">查看坐标系和重建方式</a>
+   </nav>
+  </section>
+ </main>
+</body>
+</html>
