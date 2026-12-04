@@ -19,12 +19,24 @@
  <main class="wrap">
   <section class="intro">
    <h1>PaXini 交互与字段详解</h1>
-   <p class="intro-text">以头部主相机为时间参考，说明如何把相机、有姿态的双手以及触觉放回同一条时间轴。</p>
+   <p class="intro-text">相机、手指关节、掌根位姿和三轴触觉如何对齐，以及从这些记录能重建哪些结果。</p>
    <nav class="resource-links" aria-label="交互回放入口">
     <a href="https://omnisharingdbviewer.paxini.com/">用官方查看器打开已授权的本地 HDF5</a>
     <a href="#coordinates">坐标与重建</a>
     <a href="#channels">数据字段</a>
    </nav>
+  </section>
+
+  <section class="overview" aria-labelledby="reconstruction-title">
+   <div class="section-heading"><h2 id="reconstruction-title">手部重建与触觉分布</h2></div>
+   <figure>
+    <img src="media/details-fk.png" alt="双手掌根位姿、关节角经前向运动学生成的三维手套骨架" style="display:block;width:100%;height:auto">
+    <figcaption class="video-credit">从挤酱瓶示范中选取拿起、擦拭、放回三个时刻，展示基于手套模型的重建骨架。</figcaption>
+   </figure>
+   <figure style="margin-top:14px">
+    <img src="media/details-tactile.png" alt="右手拇指和食指在抓取、擦拭、放回三个阶段的 Z 向力分布。擦拭时较强，放回时减弱。" style="display:block;width:100%;height:auto">
+    <figcaption class="video-credit">右手拇指与食指的 Z 向力在各阶段按约 1.3 秒窗口和邻近采样点聚合，用四档颜色表示相对强度。</figcaption>
+   </figure>
   </section>
 
   <section class="overview" id="coordinates" aria-labelledby="coordinates-title">
@@ -53,6 +65,23 @@
      </tbody>
     </table>
    </div>
+  </section>
+
+  <section class="overview" aria-labelledby="format-title">
+   <div class="section-heading"><h2 id="format-title">一帧的数据格式</h2></div>
+   <p>以下数值用于说明字段顺序与形状。真实记录中，视频和传感器数据按各自的 HDF5 通道存储。</p>
+   <details class="notes">
+    <summary>掌根位置和朝向</summary>
+    <p><code>[x, y, z, qw, qx, qy, qz]</code>，例如 <code>[0.10, 0.25, 0.50, 1, 0, 0, 0]</code>。前三个是米，后四个是四元数。</p>
+   </details>
+   <details class="notes">
+    <summary>17 个关节角</summary>
+    <p>按食指、中指、无名指、小指各 3 路，拇指 5 路排列。角度以弧度保存。左右手各有独立的 <code>joints/data</code>。</p>
+   </details>
+   <details class="notes">
+    <summary>一个区域的三轴力</summary>
+    <p>一个区域先记录 <code>[Fx, Fy, Fz]</code> 合力，随后是该区域各采样点的同顺序三元组。例如原值 <code>[-2, 5, 18]</code> 对应 <code>[-0.2, 0.5, 1.8]</code> 牛顿。拇指 106 点，其余每个指尖 92 点，掌面 102 点。</p>
+   </details>
   </section>
 
   <section class="overview" aria-labelledby="limits-title">

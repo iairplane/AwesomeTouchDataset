@@ -19,7 +19,7 @@
  <main class="wrap">
   <section class="intro">
    <h1>PaXini PXCapPRO 数据总览</h1>
-   <p class="intro-text">一个包含 113 条 HDF5 记录的授权采集批次。以下数据结构和覆盖率来自两条实际样本。</p>
+   <p class="intro-text">一个包含 113 条 HDF5 记录的授权采集批次。以下两段降采样短片展示动作、相机视角和文件包含的通道。</p>
    <nav class="resource-links" aria-label="相关入口">
     <a href="details.html">交互与字段详解</a>
     <a href="https://omnisharingdbviewer.paxini.com/">PaXini 官方查看器</a>
@@ -36,6 +36,26 @@
       <tr><th scope="row">Episode 30</th><td>分类叠放餐垫纸</td><td>约 93.6 秒</td><td>2,808</td><td>约 38.5 秒，双手拿起餐垫纸，可对照左手指尖的触觉变化。</td></tr>
      </tbody>
     </table>
+   </div>
+  </section>
+
+  <section class="overview" aria-labelledby="previews">
+   <div class="section-heading">
+    <div><h2 id="previews">三视角短片</h2><p>PaXini 样本裁剪为 8 秒并降采样。左侧为头部主视角，右侧自上而下为左腕和右腕。</p></div>
+   </div>
+   <div class="dataset-content" style="grid-template-columns:repeat(auto-fit,minmax(min(100%, 290px),1fr))">
+    <figure class="media">
+     <video aria-label="Episode 124 擦拭挤酱瓶的短片" controls playsinline preload="none" poster="media/overview-124.jpg">
+      <source src="media/overview-124.mp4" type="video/mp4">
+     </video>
+     <figcaption><strong>Episode 124 · 擦拭挤酱瓶。</strong>右手握瓶，左手用百洁布擦拭。</figcaption>
+    </figure>
+    <figure class="media">
+     <video aria-label="Episode 30 分类叠放餐垫纸的短片" controls playsinline preload="none" poster="media/overview-30.jpg">
+      <source src="media/overview-30.mp4" type="video/mp4">
+     </video>
+     <figcaption><strong>Episode 30 · 分类叠放餐垫纸。</strong>双手同时拿起并整理餐垫纸。</figcaption>
+    </figure>
    </div>
   </section>
 

@@ -1,11 +1,12 @@
 # 媒体来源与署名
 
-本目录面向研究和教育。自托管的示例来自各项目发布版本。处理包括截取约 10 秒、把视频与触觉并排、按源数据范围生成热力图，以及为浏览器转码。WebP 封面来自相应示例。示例和其封面沿用下表所列源数据许可。受限样本直接播放发布者托管的视频。
+本目录面向研究和教育。自托管的示例来自各项目提供的样本。处理包括截取约 10 秒、把视频与触觉并排、按源数据范围生成热力图，以及为浏览器转码。WebP 封面来自相应示例。示例和其封面沿用下表所列源数据许可。受限来源与公开预览范围见下表。
 
 | 示例 | 原项目或数据作者 | 示例来源 | 许可 |
 | --- | --- | --- | --- |
 | EgoForce (FACT) | University of Michigan / Stanford / Microsoft Research | [原数据或公开样本](https://huggingface.co/datasets/zhicao/EgoForce) · [并排片](assets/ego_force.mp4) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | HumanTouch | SparkLab@Xspark AI | [原数据或公开样本](https://huggingface.co/datasets/chuqiaoLyu/Xspark-HumanTouch/tree/81822a10cac5def2638db546eaeced581d71a8b5) · [并排片](assets/twintouch.mp4) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| PaXini PXCapPRO | PaXini | [两段三视角短片](paxini/index.html#previews) · [手套骨架与触觉示意](paxini/details.html#reconstruction-title) · [官方查看器](https://omnisharingdbviewer.paxini.com/) | 授权批次的裁剪与降采样预览。完整录制和逐帧传感数据由原数据发布方授权访问。 |
 | TouchScale | 2077AI Data Foundation / Texas A&M / Google DeepMind / CMU et al. | [发布者 MP4](https://touch-scale.github.io/assets/videos/hero-human-tubes-composite.mp4) | 发布者托管，数据条款见[数据卡](https://huggingface.co/datasets/2077AIDataFoundation/TouchScale) |
 | EgoExplorer | InternRobotics / Shanghai AI Laboratory / Zhejiang University | [发布者 MP4](https://sage-physicalai.github.io/egoexplorer.github.io/assets/sessions/session_G.mp4?v=31) | 发布者托管，数据条款见[数据卡](https://huggingface.co/datasets/InternRobotics/EgoExplorer_OXT) |
 | EgoTac-SC (Aether) | Shanghai Qi Zhi Institute / SJTU / Tsinghua / Fudan | [原数据或公开样本](https://huggingface.co/datasets/wkzhang/EgoTac_OXT/tree/dc35b21f33a73e1e0f2ed8827bc3dbd9670757da/EgoTac_OXT) · [并排片](assets/egotac_sc.mp4) | [Apache-2.0](licenses/Apache-2.0.txt) |

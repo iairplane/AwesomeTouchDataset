@@ -11,7 +11,7 @@
 - [交互引用图谱](https://iairplane.github.io/AwesomeTouchDataset/research/viz.html)
 - [论文引用与数据用途](https://iairplane.github.io/AwesomeTouchDataset/#citations)
 - [TachinTech 混合采集专题](https://iairplane.github.io/AwesomeTouchDataset/#tachintech)
-- [PaXini 数据总览](paxini/index.html) · [交互与字段详解](paxini/details.html)
+- [PaXini 数据总览](https://iairplane.github.io/AwesomeTouchDataset/paxini/) · [交互与字段详解](https://iairplane.github.io/AwesomeTouchDataset/paxini/details.html)
 - [下载筛选 CSV](data/datasets.csv)
 - [媒体来源与署名](MEDIA.md)
 
