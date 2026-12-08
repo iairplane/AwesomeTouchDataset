@@ -5,6 +5,7 @@
 - [浏览 GitHub Pages](https://iairplane.github.io/AwesomeTouchDataset/)
 - [数据集总览](https://iairplane.github.io/AwesomeTouchDataset/#overview)
 - [预训练分组](https://iairplane.github.io/AwesomeTouchDataset/#pretraining)
+- [百小时触觉手套数据质量评估](https://iairplane.github.io/AwesomeTouchDataset/glove-quality/) · EgoForce、HumanTouch 与 TouchScale 的 120 条样本审查
 - [37 篇中文论文读本](https://iairplane.github.io/AwesomeTouchDataset/papers_zh/)
 - [推荐阅读顺序](https://iairplane.github.io/AwesomeTouchDataset/papers_zh/#reading-order)
 - [触觉基础模型调研报告](https://iairplane.github.io/AwesomeTouchDataset/research/)

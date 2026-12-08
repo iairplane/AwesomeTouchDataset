@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="EgoForce、HumanTouch、TouchScale 三个百小时级触觉手套数据集的质量抽检、用途比较与样本判读。">
+<title>百小时触觉手套数据质量评估</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="audit.css">
+<script defer src="audit-data.js"></script>
+<script defer src="audit.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../"><span aria-hidden="true" class="brand-symbol"></span>AwesomeTouchDataset</a>
+<nav aria-label="报告导航"><a href="#comparison">横向结论</a><a href="#cases">片段对照</a><a href="#measurements">验收记录</a><a href="#method">方法与范围</a></nav>
+</div></header>
+<main class="wrap audit-main">
+<section class="intro" aria-labelledby="title">
+<h1 id="title">百小时触觉手套数据质量评估</h1>
+<p class="intro-text" id="recommendation"></p>
+<p class="meta"><span>2026-12-08</span><span>每套 30 条随机样本＋10 条难例</span><span>共 120 条</span></p>
+</section>
+<section id="comparison" aria-labelledby="compare-title">
+<div class="section-heading"><div><h2 id="compare-title">选集结论</h2><p>目标是视觉–触觉预训练。精确接触、定量力和 Sharpa 重定向分别判断。</p></div></div>
+<div class="audit-comparison" id="audit-comparison"></div>
+<p class="audit-caption">三套发行版均为 CC BY-NC 4.0。TouchScale 按已发布的 100 小时版本统计。<a href="#dataset-sources">查看发布版本与许可</a></p>
+</section>
+<section id="coverage" aria-labelledby="coverage-title">
+<div class="section-heading"><h2 id="coverage-title">录制量和可用量</h2></div>
+<div class="panel padded" id="audit-coverage"></div>
+</section>
+<section id="cases" aria-labelledby="cases-title">
+<div class="section-heading"><div><h2 id="cases-title">片段对照</h2><p>用抽样观察说明哪些动作可以保留、哪些窗口需要筛掉。</p></div></div>
+<div class="audit-evidence" id="audit-cases"></div>
+</section>
+<section id="measurements" aria-labelledby="measurement-title">
+<div class="section-heading"><div><h2 id="measurement-title">验收记录</h2><p>A1–A5 记录逐窗判读，P1–P12 记录各项测量。定向难例单独报告。</p></div></div>
+<div class="panel padded" id="audit-scores"></div>
+<details class="panel padded annotation" id="agreement">
+<summary>查看独立复看的分项一致率</summary>
+<p class="audit-caption">同分数 / 可比较分项。κ 按二次权重计算。未知、双方分数恒定导致 κ 无定义的情况用横线表示。</p>
+<div class="scroll"><table class="audit-metrics"><thead><tr><th scope="col">项目</th><th scope="col">EgoForce</th><th scope="col">HumanTouch</th><th scope="col">TouchScale</th></tr></thead><tbody id="audit-agreement"></tbody></table></div>
+</details>
+<details class="panel padded annotation" id="sample-table">
+<summary>查看逐条样本和判读依据</summary>
+<div class="toolbar">
+<label>数据集 <select id="sample-corpus"><option value="">全部</option><option>EgoForce</option><option>HumanTouch</option><option>TouchScale</option></select></label>
+<label>抽样类型 <select id="sample-kind"><option value="">全部</option><option value="random">随机</option><option value="targeted">难例</option></select></label>
+<span class="quiet" id="sample-count" aria-live="polite"></span>
+</div>
+<div class="scroll"><table class="audit-sample-table"><thead><tr><th scope="col">样本</th><th scope="col">时间窗</th><th scope="col">A1–A5</th><th scope="col">判读依据</th></tr></thead><tbody id="audit-samples"></tbody></table></div>
+</details>
+<details class="panel padded annotation" id="metrics"><summary>查看 P1–P12 测量情况</summary><div class="scroll"><table class="audit-metrics"><thead><tr><th scope="col">指标</th><th scope="col">EgoForce</th><th scope="col">HumanTouch</th><th scope="col">TouchScale</th></tr></thead><tbody id="audit-metrics"></tbody></table></div></details>
+<div class="panel padded annotation" id="dataset-sources">
+<h3>发布版本与许可</h3>
+<div class="audit-links" id="audit-links"></div>
+</div>
+</section>
+<section id="method" aria-labelledby="method-title">
+<div class="section-heading"><h2 id="method-title">方法与范围</h2></div>
+<article class="panel padded audit-method">
+<p>本轮纳入已经发布的 100 小时及以上触觉手套数据。概率样本以固定种子 20261208 抽出，按发布组、采集日或场景与长度分层。每条录制等宽划分成不超过 6 秒的窗，在抽中的录制内等概率取一窗。定向难例覆盖低触觉、遮挡、长录制与细小操作。</p>
+<p>A1 动作完整，A2 视触对应，A3 标签正确，A4 信号伪影，A5 视角可用。2 表示在当前用途可明确判断且满足要求，1 表示部分可判或需处理，0 表示确有阻断，U 表示证据不足。在独立复看片段上逐项核对分数。</p>
+<p>工程覆盖按所需流的有效交集计时。位置与力的标定、源时钟、物体接触真值由独立证据确认。发布预览、发布帧索引及原生时间戳分别引用。非接触片段只在画面足以确认时纳入训练负样本。</p>
+<p>批量训练量经过许可、工程、质量和用途四层核对，同一秒的重叠问题只计一次。EgoForce 把短窗按约半秒的帧间区间估可判读秒数，再与双手读数取交集。HumanTouch 按头摄短窗整窗分类。TouchScale 看片使用发布合成预览，并用原流核对工程层。各方法的区间均为首轮抽样近似。</p>
+<p>样本表使用报告编号。片段摘要与时长估计用于选集。绝对力标定、真实接触同步及物体位姿仍需独立验证。</p>
+</article>
+</section>
+</main>
+<footer class="wrap footer">触觉手套数据质量审查 · <a href="../">返回 AwesomeTouchDataset</a></footer>
+</body>
+</html>
